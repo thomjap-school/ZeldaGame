@@ -1,93 +1,106 @@
-# Groupe de guerni_t 1071261
+# Zelda — Hyrule data & Go demo modules
 
+This repository contains small Go modules and data files used to model Hyrule-like game data (players, enemies, bosses, spells, etc.) and a set of example/mod files in `mods/` that demonstrate usage and utilities.
 
+**Quick links**
+- Project README: [README.md](zelda/README.md)
+- Go module: `go.mod`
 
-## Getting started
+**Contents at a glance**
+- `base_game/` — core game types and helpers.
+- `mods/` — example modules and experimental features (example programs and utilities).
+- `json/` — data files used by the project (`bosses.json`, `classes.json`, `enemies.json`, `players.json`, `races.json`, `spells.json`, `traps.json`).
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## Requirements
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+- Go 1.18+ (recommended latest stable Go). Ensure `GOPATH`/modules are set up.
+- Git (for cloning and contributions).
 
-## Add your files
+## Quick start
 
-* [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+1. Build everything (checks compilability):
 
+```sh
+go build ./...
 ```
-cd existing_repo
-git remote add origin https://rendu-git.etna-alternance.net/module-10144/activity-54472/group-1071261.git
-git branch -M main
-git push -uf origin main
+
+2. Run an example program (many files in `mods/` are standalone `package main` examples):
+
+```sh
+go run ./mods/hyrule_castle.go
 ```
 
-## Integrate with your tools
+If a file in `mods/` is not `package main`, import packages from `base_game/` or other libraries and use `go run` on a `main` file that references them.
 
-* [Set up project integrations](https://rendu-git.etna-alternance.net/module-10144/activity-54472/group-1071261/-/settings/integrations)
+3. List available packages and modules:
 
-## Collaborate with your team
+```sh
+go list ./...
+```
 
-* [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Project structure
 
-## Test and Deploy
+- `base_game/` — core types and functions that model game concepts (characters, races, combat helpers).
+- `mods/` — experimental gameplay code and example programs. Use these as starting points to extend or test features.
+- `json/` — static data used by the demos and utilities. Each file contains a list of objects relevant to that category.
+- `go.mod` — module definition and dependency list.
 
-Use the built-in continuous integration in GitLab.
+## JSON data
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+The `json/` folder contains sample data in JSON format used by the examples:
 
-***
+- `players.json` — sample player characters
+- `enemies.json` — generic enemies
+- `bosses.json` — boss definitions and stats
+- `classes.json` — class or job templates
+- `races.json` — race definitions and modifiers
+- `spells.json` — spell definitions and effects
+- `traps.json` — trap descriptors used in encounters
 
-# Editing this README
+These files can be loaded with Go's `encoding/json` package. Example snippet:
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+```go
+import (
+    "encoding/json"
+    "os"
+)
 
-## Suggestions for a good README
+f, _ := os.ReadFile("json/players.json")
+var players []Player // Player defined in base_game
+_ = json.Unmarshal(f, &players)
+```
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+## Development
 
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+- Format code: `gofmt -w .` or `go fmt ./...`
+- Run builds/tests: `go test ./...` (if any tests are present)
+- Add data: update or add JSON files in `json/` and ensure example programs load them by relative path.
 
 ## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Contributions are welcome. Suggested workflow:
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+1. Fork the repo and create a feature branch.
+2. Add tests or an example demonstrating the change.
+3. Open a pull request with a brief description.
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+If you'd like me to add a specific example program, tests, or CI config, tell me which example to add and I'll scaffold it.
+
+## Notes
+
+- Some files in `mods/` are experimental and may be in-progress. Inspect them before running.
+- Paths in examples assume you run commands from the repository root (`zelda/`).
 
 ## License
-For open source projects, say how it is licensed.
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+No license specified. If you want this project to be open source, add a `LICENSE` file (e.g., MIT, Apache-2.0).
+
+---
+
+If you'd like, I can also:
+
+- add a small `examples/` runner that loads JSON and prints a summary,
+- run `go build` to verify compilation in this environment,
+- or add a `LICENSE` file.
+
+Tell me which next step you prefer.
